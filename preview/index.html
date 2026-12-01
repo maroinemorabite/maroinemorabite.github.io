@@ -1,0 +1,380 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marwane Morabite · Expert Support SI</title>
+<meta name="description" content="Marwane Morabite, Expert Support SI : incidents majeurs, support applicatif N1 à N3, ITSM, Linux, supervision et automatisation.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b14">
+<style>
+:root{--bg:#070b14;--bg2:#0d1424;--ink:#e8ecf5;--mut:#8f9bb3;--a:#2dd4bf;--b:#818cf8;--c:#f472b6;--line:#1c2740;--mx:50%;--my:30%}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:60}
+/* top bar + dots */
+.bar{position:fixed;top:14px;right:14px;z-index:55;display:flex;gap:8px}
+.pill{background:rgba(13,20,36,.75);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.78rem;backdrop-filter:blur(8px)}
+.pill:hover{border-color:var(--a)}
+.pill kbd{font:inherit;color:var(--a);margin-left:6px}
+.dots{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:12px}
+.dots a{width:9px;height:9px;border-radius:50%;border:1px solid var(--mut);display:block;transition:.3s;position:relative}
+.dots a.on{background:var(--a);border-color:var(--a);box-shadow:0 0 12px var(--a);transform:scale(1.3)}
+.dots a:hover:after{content:attr(data-l);position:absolute;left:18px;top:-5px;font:.7rem ui-monospace,monospace;color:var(--ink);background:var(--bg2);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.layer{position:absolute;inset:-20% -5%;will-change:transform;pointer-events:none}
+.l-grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+.spot{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(45,212,191,.14),transparent 65%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.o1{width:46vmax;height:46vmax;left:-8%;top:5%;background:radial-gradient(circle,var(--b),transparent 65%)}
+.o2{width:38vmax;height:38vmax;right:-6%;top:30%;background:radial-gradient(circle,var(--a),transparent 65%);opacity:.38}
+.o3{width:26vmax;height:26vmax;left:35%;bottom:-5%;background:radial-gradient(circle,var(--c),transparent 65%);opacity:.3}
+.node{position:absolute;display:flex;align-items:center;gap:8px;font:600 .72rem ui-monospace,Menlo,monospace;color:var(--mut);background:rgba(13,20,36,.7);border:1px solid var(--line);padding:6px 10px;border-radius:999px;backdrop-filter:blur(4px);white-space:nowrap}
+.node i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a);animation:pulse 2.4s infinite}
+.node.w i{background:#fbbf24;box-shadow:0 0 10px #fbbf24}.node.r i{background:#f87171;box-shadow:0 0 10px #f87171}
+@keyframes pulse{50%{opacity:.35}}
+.hc{position:relative;z-index:2;text-align:center;padding:0 22px;max-width:900px}
+.kick{color:var(--a);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:1;margin:14px 0 18px;letter-spacing:-.03em;font-weight:800;background:linear-gradient(120deg,#fff 20%,var(--a) 60%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--mut);max-width:680px;margin:0 auto}
+.typed{color:var(--a);border-right:2px solid var(--a);padding-right:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:none;transition:box-shadow .2s,border-color .2s}
+.btn.p{background:linear-gradient(120deg,var(--a),var(--b));color:#041018;border:0}
+.btn:hover{box-shadow:0 10px 30px rgba(45,212,191,.22)}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:var(--mut);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.scroll:after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--a),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* sections */
+.sec{position:relative;padding:110px 22px;max-width:1080px;margin:0 auto}
+.sec h2{font-size:clamp(1.8rem,4.5vw,3rem);letter-spacing:-.02em;margin:0 0 8px}
+.eyebrow{color:var(--a);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.big{font-size:clamp(1.25rem,2.8vw,1.8rem);line-height:1.45;max-width:860px;margin:18px 0 40px}
+.big em{font-style:normal;color:var(--a)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card,.stat,.tg{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s}
+.card:before,.stat:before,.tg:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--cx,50%) var(--cy,50%),rgba(129,140,248,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover:before,.stat:hover:before,.tg:hover:before{opacity:1}
+.card:hover{border-color:var(--a)}
+.stat b{display:block;font-size:2.3rem;letter-spacing:-.02em;background:linear-gradient(120deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mut);font-size:.92rem}
+.band{position:relative;background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.band .orb{opacity:.18}
+.band .card,.band .tg{background:rgba(7,11,20,.7)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.card .n{color:var(--a);font-size:.8rem}
+.card h3{margin:8px 0;font-size:1.1rem}.card p{margin:0;color:var(--mut);font-size:.94rem}
+/* simulator */
+.sim{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:30px}
+.term{background:#050810;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:340px;display:flex;flex-direction:column}
+.th{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.75rem;color:var(--mut)}
+.th i{width:10px;height:10px;border-radius:50%;background:#2a3550}.th span{margin-left:auto}
+.log{padding:14px;font-size:.78rem;line-height:1.7;color:#9fb0cc;flex:1;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.log .t{color:#55627f}.log .ok{color:var(--a)}.log .er{color:#f87171}.log .wn{color:#fbbf24}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg2);opacity:.45;transition:.4s}
+.step b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);font-size:.75rem;color:var(--mut)}
+.step h4{margin:0;font-size:.98rem}.step p{margin:2px 0 0;color:var(--mut);font-size:.85rem}
+.step.on{opacity:1;border-color:var(--a)}.step.on b{background:var(--a);color:#041018;border-color:var(--a)}
+.step.done{opacity:.9}.step.done b{background:var(--b);color:#041018;border-color:var(--b)}
+.simtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.clock{font-size:1.1rem;color:var(--a)}
+.sla{flex:1;min-width:140px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.sla i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .5s}
+.note{color:var(--mut);font-size:.78rem;margin-top:10px}
+/* filter */
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.fc{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 14px;font-size:.84rem;color:var(--mut);transition:.2s}
+.fc:hover{border-color:var(--b);color:var(--ink)}
+.fc.on{background:linear-gradient(120deg,var(--a),var(--b));color:#041018;border-color:transparent;font-weight:600}
+.fmsg{color:var(--mut);font-size:.82rem;min-height:1.4em}
+/* career scrolly */
+.scrolly{position:relative;height:340vh}
+.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:0 22px}
+.yr{position:relative}
+.yr .big-y{font-size:clamp(3rem,8vw,5.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(160deg,#fff,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.yr .rail{margin-top:22px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}.yr .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--c))}
+.yr .lbl{color:var(--mut);font-size:.8rem;margin-top:12px}
+.panels{position:relative;height:78vh;max-height:700px}
+.job{position:absolute;inset:0;overflow:auto;opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity .5s,transform .5s;padding-right:6px}
+.job.on{opacity:1;transform:none;pointer-events:auto}
+.date{color:var(--a);font-size:.8rem;letter-spacing:.1em}
+.job h3{margin:4px 0 0;font-size:1.6rem}.org{color:var(--mut);margin-bottom:12px}
+.job ul{margin:0;padding-left:0;list-style:none}
+.job li{margin:.5em 0;font-size:.95rem;color:#c3cce0;padding:6px 10px 6px 14px;border-left:2px solid var(--line);border-radius:0 8px 8px 0;transition:.3s}
+.job li.hit{border-left-color:var(--a);background:rgba(45,212,191,.09);color:#fff}
+.dim li:not(.hit){opacity:.35}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.tg b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:8px}
+.tg span{color:#c3cce0;font-size:.92rem}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.it{border-left:2px solid var(--b);padding:4px 0 4px 16px}.it b{display:block}.it span{color:var(--mut);font-size:.9rem}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin:0 8px 8px 0;font-size:.85rem;color:var(--mut)}
+.cta{text-align:center;padding:130px 22px 90px;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(2rem,6vw,4rem);margin:0 0 24px;letter-spacing:-.03em}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 22px 40px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+/* palette */
+.pal{position:fixed;inset:0;z-index:100;background:rgba(3,5,10,.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.pal.open{display:flex}
+.pbox{width:min(560px,92vw);background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pbox input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 18px;color:var(--ink);font:1rem ui-monospace,Menlo,monospace;outline:none}
+.pbox ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+.pbox li a{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:.92rem}
+.pbox li a.sel,.pbox li a:hover{background:rgba(45,212,191,.12)}
+.pbox li a small{color:var(--mut)}
+@media(max-width:860px){.stats,.cards,.edu,.sim{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.sec{padding:80px 20px}.node.hm,.dots{display:none}
+ .scrolly{height:auto}.stick{position:static;height:auto;display:block;padding:80px 20px}.yr{display:none}.panels{height:auto;max-height:none}.job{position:static;opacity:1;transform:none;pointer-events:auto;margin-bottom:40px;overflow:visible}}
+@media(max-width:480px){.tools{grid-template-columns:1fr}.pill kbd{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.node i,.scroll:after,.typed{animation:none}.layer,[data-p]{transform:none!important}
+ .scrolly{height:auto}.stick{position:static;height:auto;display:block;padding:80px 22px}.yr{display:none}.panels{height:auto;max-height:none}.job{position:static;opacity:1;transform:none;pointer-events:auto;margin-bottom:40px;overflow:visible;transition:none}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+<div class="bar"><button class="pill mono" id="pbtn" aria-label="Ouvrir la navigation rapide">Aller à <kbd>/</kbd></button></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+
+<header class="hero" id="top" data-s="Accueil">
+ <div class="layer l-grid" data-p="0.15"></div>
+ <div class="layer" data-p="0.3"><div class="orb o1"></div><div class="orb o2"></div></div>
+ <div class="layer" data-p="0.5"><div class="orb o3"></div></div>
+ <div class="layer" data-p="0.7" aria-hidden="true">
+  <div class="node" style="left:9%;top:26%"><i></i>P1 · cellule de crise ouverte</div>
+  <div class="node hm w" style="right:8%;top:22%"><i></i>batch en retard · relance</div>
+  <div class="node" style="left:14%;bottom:24%"><i></i>ticket ServiceNow · clôturé</div>
+  <div class="node hm r" style="right:12%;bottom:30%"><i></i>alerte Centreon · analyse</div>
+ </div>
+ <div class="spot"></div>
+ <div class="hc" data-p="-0.12">
+  <div class="kick mono">Casablanca · Production IT depuis 2018</div>
+  <h1>Marwane<br>Morabite</h1>
+  <p class="sub">Expert Support SI. <span id="ty" class="typed"></span></p>
+  <div class="btns"><a class="btn p" href="mailto:marwane.morabite@gmail.com">Écrire un email</a><a class="btn" href="https://www.linkedin.com/in/marwane-morabite-6b1460165/" target="_blank" rel="noopener">Profil LinkedIn</a></div>
+ </div>
+ <div class="scroll mono">Défiler</div>
+</header>
+
+<section class="sec" id="profil" data-s="Profil">
+ <div class="eyebrow mono rv">// profil</div>
+ <p class="big rv">Je tiens les systèmes de production en état de marche. De l'alerte au <em>diagnostic</em>, puis à l'<em>escalade documentée</em> ou à la correction durable.</p>
+ <div class="stats">
+  <div class="stat tilt rv"><b>2018</b><span>en exploitation et production IT, chez Atos puis Intelcia</span></div>
+  <div class="stat tilt rv"><b>P1 / P2</b><span>pilotage des incidents majeurs et analyse des causes racines</span></div>
+  <div class="stat tilt rv"><b>RHCSA</b><span>administrateur Linux certifié Red Hat</span></div>
+ </div>
+</section>
+
+<section class="band" id="incident" data-s="Simulation d'incident">
+ <div class="layer" data-p="0.25" aria-hidden="true"><div class="orb o1" style="left:60%;top:10%"></div></div>
+ <div class="sec" style="position:relative">
+  <div class="eyebrow mono rv">// simulation</div><h2 class="rv">Un incident P1, vu de l'intérieur</h2>
+  <p class="rv" style="color:var(--mut);max-width:640px;margin:8px 0 0">Illustration de ma méthode de travail, avec des données fictives. Lancez-la et regardez les étapes s'enchaîner.</p>
+  <div class="simtop rv"><button class="btn p" id="run">Déclencher un incident P1</button><span class="clock mono" id="clk">T+00:00</span><div class="sla" aria-hidden="true"><i id="sla"></i></div></div>
+  <div class="sim">
+   <div class="term rv"><div class="th mono"><i></i><i></i><i></i><span>console-exploitation</span></div><div class="log mono" id="log" aria-live="polite"><span class="t">En attente d'un incident…</span></div></div>
+   <div class="steps rv" id="steps">
+    <div class="step"><b>1</b><div><h4>Alerte et qualification</h4><p>Supervision, impact métier, priorité P1 ou P2.</p></div></div>
+    <div class="step"><b>2</b><div><h4>Cellule de crise</h4><p>Coordination des équipes techniques, métiers et fournisseurs.</p></div></div>
+    <div class="step"><b>3</b><div><h4>Diagnostic</h4><p>Logs applicatifs, requêtes SQL, état des batchs et des flux.</p></div></div>
+    <div class="step"><b>4</b><div><h4>Rétablissement</h4><p>Relance, contournement ou escalade N3 avec dossier complet.</p></div></div>
+    <div class="step"><b>5</b><div><h4>Clôture et cause racine</h4><p>Ticket ServiceNow détaillé, analyse, action préventive.</p></div></div>
+   </div>
+  </div>
+  <p class="note mono">Simulation pédagogique, non issue d'un incident réel.</p>
+ </div>
+</section>
+
+<section class="sec" id="expertise" data-s="Expertise">
+ <div class="eyebrow mono rv">// expertise</div><h2 class="rv">Ce que j'apporte</h2>
+ <div class="cards">
+  <div class="card tilt rv"><div class="n mono">01</div><h3>Gestion des incidents majeurs</h3><p>Pilotage P1/P2, coordination des équipes techniques, analyse des causes racines, interface avec métiers et fournisseurs.</p></div>
+  <div class="card tilt rv" data-p="0.04"><div class="n mono">02</div><h3>Support applicatif N1 à N3</h3><p>Alertes et tickets traités dans les délais, diagnostic par les logs et la base de données, escalade N3 avec dossier complet.</p></div>
+  <div class="card tilt rv" data-p="0.08"><div class="n mono">03</div><h3>ITSM et amélioration continue</h3><p>Incident, problème et changement selon ITIL. Suivi des SLA, de la disponibilité et de la récurrence des incidents.</p></div>
+  <div class="card tilt rv"><div class="n mono">04</div><h3>Automatisation et exploitation</h3><p>Scripts Shell et SQL, relance des batchs et flux inter-applicatifs, ordonnanceurs, mises en production avec contrôles avant et après.</p></div>
+  <div class="card tilt rv" data-p="0.04"><div class="n mono">05</div><h3>Supervision</h3><p>Surveillance proactive des applications et systèmes critiques pour réduire les indisponibilités.</p></div>
+  <div class="card tilt rv" data-p="0.08"><div class="n mono">06</div><h3>Transmission</h3><p>Mentorat de profils juniors, documentation d'exploitation et procédures standards.</p></div>
+ </div>
+</section>
+
+<section class="band" id="outils" data-s="Outils">
+ <div class="layer" data-p="0.3" aria-hidden="true"><div class="orb o2" style="left:-10%;top:0"></div></div>
+ <div class="sec" style="position:relative;padding-bottom:50px">
+  <div class="eyebrow mono rv">// outils</div><h2 class="rv">Choisissez un outil, voyez où je l'ai utilisé</h2>
+  <div class="fchips rv" id="fchips"></div>
+  <div class="fmsg mono" id="fmsg">Cliquez sur un outil : les missions concernées s'allument dans le parcours ci-dessous.</div>
+  <div class="tools">
+   <div class="tg tilt rv"><b class="mono">ITSM</b><span>ServiceNow, SGT, Clarify, GLPI</span></div>
+   <div class="tg tilt rv"><b class="mono">Systèmes</b><span>Linux RedHat, Windows Servers</span></div>
+   <div class="tg tilt rv"><b class="mono">Supervision</b><span>Centreon, NAGIOS</span></div>
+   <div class="tg tilt rv"><b class="mono">Bases de données</b><span>Oracle, SQL Server</span></div>
+   <div class="tg tilt rv"><b class="mono">Ordonnancement</b><span>$U, Automic AWA, VTOM</span></div>
+   <div class="tg tilt rv"><b class="mono">DevOps</b><span>Docker, Ansible</span></div>
+   <div class="tg tilt rv"><b class="mono">Serveurs</b><span>Apache, WebLogic</span></div>
+   <div class="tg tilt rv"><b class="mono">Collaboration</b><span>Jira, Confluence</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="scrolly" id="parcours" data-s="Parcours">
+ <div class="stick">
+  <div class="yr"><div class="eyebrow mono">// parcours</div><div class="big-y" id="by">2022</div><div class="rail"><i id="rail"></i></div><div class="lbl mono" id="lbl">Intelcia · SFR</div></div>
+  <div class="panels" id="panels">
+   <div class="job on" data-y="2022" data-l="Intelcia · SFR"><div class="date mono">08-2022 → PRÉSENT · CASABLANCA</div><h3>Technical specialist</h3><div class="org">Intelcia IT Solutions · Projet SFR</div><ul>
+    <li data-t="itil">Pilote les incidents majeurs P1/P2, de la coordination à l'analyse des causes racines, et mène les escalades critiques.</li>
+    <li data-t="">Traite les commandes bloquées sur tout leur cycle : qualification, éligibilité, provisioning, livraison.</li>
+    <li data-t="itil sql">Assure le support N1/N2 : alertes, tickets, diagnostic logs et base de données, escalade N3 avec dossier complet.</li>
+    <li data-t="batch">Relance les traitements batch et les flux entre applications en cas d'échec ou de retard.</li>
+    <li data-t="shell sql">Automatise des opérations de production en Shell et SQL.</li>
+    <li data-t="servicenow">Suit les tickets dans ServiceNow jusqu'à la clôture détaillée, participe aux mises en production avec vérifications avant et après.</li>
+    <li data-t="itil">Analyse SLA, disponibilité et récurrence des incidents, propose des améliorations ITSM, rédige la documentation d'exploitation, encadre les juniors.</li></ul></div>
+   <div class="job" data-y="2019" data-l="Atos · INWI"><div class="date mono">04-2019 → 08-2022 · CASABLANCA</div><h3>Ingénieur Production</h3><div class="org">Atos · Projet INWI</div><ul>
+    <li data-t="supervision">Supervision proactive des systèmes et applications critiques, traitement des alertes : détection, analyse, intervention, escalade.</li>
+    <li data-t="">Suivi des périmètres facturation, fidélisation, réhabilitation, boutique en ligne et catalogue des offres depuis leur mise en production.</li>
+    <li data-t="tomcat weblogic batch">Déploiement d'applications et gestion des changements sur BSCS, Tomcat, WebLogic, WebSphere et $Universe.</li>
+    <li data-t="batch">Intégration de chaînes de traitement et administration des ordonnanceurs $Universe et Automic AWA.</li>
+    <li data-t="itil linux">Installation, configuration et administration de serveurs et systèmes, gestion des incidents, changements et problèmes selon ITIL.</li>
+    <li data-t="">Tableaux de bord opérationnels, formation et transfert de compétences aux équipes et aux juniors.</li></ul></div>
+   <div class="job" data-y="2018" data-l="Atos · INWI"><div class="date mono">08-2018 → 04-2019 · CASABLANCA</div><h3>Analyste d'exploitation</h3><div class="org">Atos · Projet INWI</div><ul>
+    <li data-t="batch">Exécution des traitements applicatifs et techniques (niveaux 1 et 2) selon les consignes d'exploitation.</li>
+    <li data-t="">Création, suivi et affectation des tickets d'incidents de production.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="formation" data-s="Formation">
+ <div class="eyebrow mono rv">// formation</div><h2 class="rv">Certifications et formation</h2>
+ <div class="edu">
+  <div>
+   <div class="it rv" style="margin-bottom:16px"><b>Red Hat Certified System Administrator (RHCSA)</b><span>Red Hat · 2019 – 2020</span></div>
+   <div class="it rv" style="margin-bottom:22px"><b>1ère place, Cisco NetRiders (compétition internationale)</b><span>Cisco · 2017</span></div>
+   <div class="chips rv"><span>Management</span><span>ITIL / ITSM</span><span>Éveil émotionnel</span><span>Gestion du stress</span><span>Prise de parole en public</span></div>
+  </div>
+  <div>
+   <div class="it rv" style="margin-bottom:16px"><b>Master pro en management des systèmes d'information (MSI)</b><span>École Supérieure d'Ingénierie et de Management · 2024 – 2025</span></div>
+   <div class="it rv" style="margin-bottom:16px"><b>Licence pro en ingénierie de réseaux, système et sécurité</b><span>IT Learning Campus, FST Settat · 2019 – 2020</span></div>
+   <div class="it rv" style="margin-bottom:16px"><b>Technicien Spécialisé en Techniques de Réseaux Informatiques</b><span>ISTAG Sidi Moumen · 2016 – 2018</span></div>
+   <div class="it rv"><b>Baccalauréat sciences expérimentales, Physique-Chimie</b><span>Lycée Dakhla, Casablanca · 2015 – 2016</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="contact" data-s="Contact">
+ <div class="layer" data-p="0.35" aria-hidden="true"><div class="orb o1" style="left:25%;top:10%;opacity:.35"></div></div>
+ <div style="position:relative"><h2 class="rv">Un incident, un projet, une équipe à renforcer ?</h2>
+ <div class="btns"><a class="btn p" href="mailto:marwane.morabite@gmail.com">Écrire un email</a><a class="btn" href="https://www.linkedin.com/in/marwane-morabite-6b1460165/" target="_blank" rel="noopener">Profil LinkedIn</a></div></div>
+</section>
+<footer>Marwane Morabite · Expert Support SI · Casablanca, Maroc</footer>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Navigation rapide"><div class="pbox"><input id="pin" placeholder="Aller à… (profil, incident, outils, parcours)" autocomplete="off"><ul id="plist"></ul></div></div>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+/* reveal */
+var rv=$$('.rv');
+if(rm||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
+/* sections nav */
+var secs=$$('[data-s]'),dots=$('#dots'),plist=$('#plist');
+secs.forEach(function(s,i){if(!s.id)return;var a=document.createElement('a');a.href='#'+s.id;a.setAttribute('data-l',s.getAttribute('data-s'));a.setAttribute('aria-label',s.getAttribute('data-s'));dots.appendChild(a)});
+/* parallax + progress + scrolly */
+var els=$$('[data-p]'),prog=$('#prog'),tick=false;
+var sc=$('#parcours'),jobs=$$('.job'),by=$('#by'),lbl=$('#lbl'),rail=$('#rail'),cur=0;
+function scrolly(){
+ if(rm||innerWidth<=860)return;
+ var r=sc.getBoundingClientRect(),tot=sc.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));
+ rail.style.width=(p*100)+'%';
+ var i=Math.min(jobs.length-1,Math.floor(p*jobs.length));
+ if(i!==cur){cur=i;jobs.forEach(function(j,k){j.classList.toggle('on',k===i)});by.textContent=jobs[i].getAttribute('data-y');lbl.textContent=jobs[i].getAttribute('data-l')}
+}
+function upd(){tick=false;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+ var best=null;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)best=s});
+ $$('a',dots).forEach(function(a){a.classList.toggle('on',best&&a.getAttribute('href')==='#'+best.id)});
+ scrolly();
+ if(rm)return;
+ els.forEach(function(e){var r=e.parentNode.getBoundingClientRect();
+  if(r.bottom<-200||r.top>innerHeight+200)return;
+  var f=parseFloat(e.getAttribute('data-p')),c=r.top+r.height/2-innerHeight/2;
+  e.style.transform='translate3d(0,'+(-c*f).toFixed(1)+'px,0)'})}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+/* pointer effects */
+if(fine&&!rm){
+ var hero=$('.hero');
+ hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ $$('.tilt').forEach(function(c){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   c.style.setProperty('--cx',x*100+'%');c.style.setProperty('--cy',y*100+'%');
+   c.style.transform='perspective(700px) rotateX('+((.5-y)*6).toFixed(2)+'deg) rotateY('+((x-.5)*8).toFixed(2)+'deg)'});
+  c.addEventListener('mouseleave',function(){c.style.transform=''});
+ });
+ $$('.btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.15).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.25).toFixed(1)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+}
+/* typed line */
+var tyEl=$('#ty'),phrases=['Je pilote le retour au service.','Incidents majeurs P1/P2.','Support applicatif N1 à N3.','De l\'alerte à la clôture.'];
+if(rm){tyEl.textContent=phrases[0]}
+else{var pi=0,ci=0,del=false;(function loop(){var t=phrases[pi];tyEl.textContent=t.slice(0,ci);
+ if(!del&&ci===t.length){del=true;return setTimeout(loop,1800)}
+ if(del&&ci===0){del=false;pi=(pi+1)%phrases.length}
+ ci+=del?-1:1;setTimeout(loop,del?25:55)})()}
+/* incident simulation */
+var logEl=$('#log'),stepEls=$$('.step'),clk=$('#clk'),sla=$('#sla'),runBtn=$('#run'),running=false;
+var script=[
+ [0,0,'<span class="er">[ALERTE]</span> Centreon : service de commande indisponible, taux d\'erreur 94 %'],
+ [0,1,'<span class="wn">[QUALIF]</span> impact clients confirmé → priorité <b>P1</b>, ticket ouvert'],
+ [1,2,'<span class="ok">[CRISE]</span> pont ouvert : support, développement, métier, fournisseur'],
+ [1,3,'<span class="t">$</span> point de situation toutes les 15 min, actions tracées'],
+ [2,4,'<span class="t">$</span> grep -c "ERROR" application.log   <span class="er">→ 1 842</span>'],
+ [2,5,'<span class="t">sql&gt;</span> SELECT statut, COUNT(*) FROM flux GROUP BY statut;  <span class="wn">→ 312 en rejet</span>'],
+ [2,6,'<span class="wn">[DIAG]</span> traitement batch bloqué en amont, flux en attente'],
+ [3,7,'<span class="t">$</span> relance du batch + resynchronisation des flux rejetés'],
+ [3,8,'<span class="ok">[OK]</span> erreurs à 0 %, contrôles après intervention validés'],
+ [4,9,'<span class="ok">[CLÔTURE]</span> service rétabli, ticket ServiceNow détaillé, cause racine documentée'],
+ [4,10,'<span class="ok">[PRÉVENTION]</span> action préventive proposée, supervision renforcée']
+];
+function fmt(s){return 'T+'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function setStep(n){stepEls.forEach(function(s,i){s.classList.toggle('done',i<n);s.classList.toggle('on',i===n)})}
+function reset(){logEl.innerHTML='';setStep(-1);clk.textContent='T+00:00';sla.style.width='0'}
+function run(){
+ if(running)return;running=true;runBtn.disabled=true;runBtn.textContent='Incident en cours…';reset();
+ var fast=rm,i=0,sec=0,t0=setInterval(function(){sec+=fast?30:1;clk.textContent=fmt(sec)},fast?200:1000);
+ (function next(){
+  if(i>=script.length){clearInterval(t0);setStep(5);sla.style.width='100%';runBtn.disabled=false;runBtn.textContent='Rejouer la simulation';running=false;return}
+  var l=script[i++];setStep(l[0]);sla.style.width=Math.round(i/script.length*100)+'%';
+  var d=document.createElement('div');d.innerHTML='<span class="t">'+fmt(sec)+'</span> '+l[2];logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;
+  setTimeout(next,fast?250:1100)})();
+}
+runBtn.addEventListener('click',run);
+/* tool filter */
+var tools=[['servicenow','ServiceNow'],['sql','SQL'],['shell','Shell'],['linux','Linux'],['batch','Batchs et ordonnanceurs'],['tomcat','Tomcat'],['weblogic','WebLogic'],['supervision','Supervision'],['itil','ITIL / ITSM']];
+var fch=$('#fchips'),fmsg=$('#fmsg'),active=null;
+tools.forEach(function(t){var b=document.createElement('button');b.className='fc';b.textContent=t[1];b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',function(){var same=active===t[0];active=same?null:t[0];
+  $$('.fc',fch).forEach(function(x){var on=x===b&&!same;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  var n=0;$$('.job li').forEach(function(li){var h=!!active&&(' '+li.getAttribute('data-t')+' ').indexOf(' '+active+' ')>-1;li.classList.toggle('hit',h);if(h)n++});
+  $$('.job ul').forEach(function(u){u.classList.toggle('dim',!!active)});
+  fmsg.textContent=active?(n+' mission'+(n>1?'s':'')+' dans le parcours utilisent ou mobilisent « '+t[1]+' ». Faites défiler le parcours pour les voir.'):'Cliquez sur un outil : les missions concernées s\'allument dans le parcours ci-dessous.';
+  if(active&&innerWidth>860)document.getElementById('parcours').scrollIntoView({behavior:rm?'auto':'smooth'})});
+ fch.appendChild(b)});
+/* palette */
+var pal=$('#pal'),pin=$('#pin'),items=[['profil','Profil'],['incident','Simulation d\'incident'],['expertise','Expertise'],['outils','Outils'],['parcours','Parcours'],['formation','Formation'],['contact','Contact']],sel=0,shown=[];
+function render(){var q=pin.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');shown=items.filter(function(x){return x[1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(q)>-1});sel=Math.min(sel,Math.max(0,shown.length-1));
+ plist.innerHTML=shown.map(function(x,i){return '<li><a href="#'+x[0]+'" class="'+(i===sel?'sel':'')+'">'+x[1]+'<small class="mono">#'+x[0]+'</small></a></li>'}).join('')}
+function open(){pal.classList.add('open');pin.value='';sel=0;render();setTimeout(function(){pin.focus()},10)}
+function close(){pal.classList.remove('open')}
+$('#pbtn').addEventListener('click',open);
+pal.addEventListener('click',function(e){if(e.target===pal||e.target.closest('a'))close()});
+pin.addEventListener('input',function(){sel=0;render()});
+addEventListener('keydown',function(e){
+ var typing=/input|textarea/i.test((e.target.tagName||''));
+ if(!pal.classList.contains('open')){if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}return}
+ if(e.key==='Escape')close();
+ else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(shown.length-1,sel+1);render()}
+ else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);render()}
+ else if(e.key==='Enter'&&shown[sel]){close();location.hash=shown[sel][0]}
+});
+})();
+</script></body></html>
